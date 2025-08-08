@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      tags:
+        - travelplan-backend:prod
+    image: travelplan-backend:prod
+    ports: 
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      tags:
+        - travelplan-frontend:prod
+    image: travelplan-frontend:prod
+    ports:
+      - "5173:80"
+    env_file:
+      - ./frontend/.env
+    environment:
+      - NODE_ENV=production
